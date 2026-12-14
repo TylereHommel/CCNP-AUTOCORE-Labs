@@ -1,0 +1,12 @@
+device:
+  host: CHANGE-ME
+  verify_tls: false
+
+# Each entry is a YANG-modeled RESTCONF request. Add only resources supported
+# by the target IOS-XE release and review the dry run before using --apply.
+resources:
+  - name: Set hostname
+    method: PATCH
+    path: /restconf/data/Cisco-IOS-XE-native:native/hostname
+    payload:
+      Cisco-IOS-XE-native:hostname: cat8000v
