@@ -40,7 +40,7 @@ CCNP-AUTOCORE-Labs/
 ├── 1.2-terraform-iosxe/         # Terraform IOS-XE configuration lab
 ├── 1.4-python-iosxe/            # Python + RESTCONF IOS-XE lab (currently untracked)
 ├── tooling/                      # Shared local Python/Ansible tooling environment
-└── Goals.md                 # This document
+└── AI_HANDOFF.md                 # This document
 ```
 
 The current Git branch is `1.4-python-iosxe`. Branches also exist for
@@ -191,23 +191,21 @@ terraform plan
 ## Lesson 1.3 - RESTCONF and YANG Network Management
 
 There is a branch named `1.3-RestConf+Yang-Network-Managment`, but no separate
-lesson directory or implementation is currently present in this worktree.
+lesson directory or implementation is currently present in this worktree. A
+standalone Lesson 1.3 implementation is optional, not a pending prerequisite.
 
-### Intended Objective
+### Status
 
-Learn how IOS-XE exposes configuration and operational data through RESTCONF,
-and how YANG models define the data paths and JSON payload shapes used by API
-clients.
+The learner has already demonstrated sufficient RESTCONF and YANG knowledge to
+proceed to the Python automation lab. This topic should be treated as validated
+foundational knowledge rather than an unfinished objective.
 
-### Suggested Lesson Structure
+### Reference Topics
 
-1. Enable and verify RESTCONF safely on a lab device.
-2. Retrieve a small read-only resource, such as hostname or interface state.
-3. Identify the native IOS-XE YANG model and RESTCONF data path.
-4. Compare `GET`, `PATCH`, `PUT`, `POST`, and `DELETE`.
-5. Make one reviewed configuration change, then verify it with a follow-up
-   read.
-6. Record expected response codes and rollback considerations.
+The concepts remain useful reference material for Lesson 1.4: enabling and
+verifying RESTCONF safely, using YANG data paths and JSON payloads, comparing
+HTTP methods, and validating a reviewed configuration change with a follow-up
+read.
 
 ## Lesson 1.4 - Python Automation for IOS-XE
 
@@ -284,8 +282,6 @@ uv run --project ../tooling python src/iosxe_automation.py \
 1. Complete the Python RESTCONF troubleshooting exercise until its test passes.
 2. Add focused tests for manifest validation and dry-run behavior if the Python
    lab expands.
-3. Create the Lesson 1.3 RESTCONF/YANG lab as a short read-first exercise that
-   leads naturally into Lesson 1.4.
-4. Run formatting/validation checks for Lesson 1.2 before any device apply.
-5. Once each lesson is understood and verified, commit it as a small,
+3. Run formatting/validation checks for Lesson 1.2 before any device apply.
+4. Once each lesson is understood and verified, commit it as a small,
    descriptive Git commit.
