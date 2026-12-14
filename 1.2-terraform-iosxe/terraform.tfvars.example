@@ -1,0 +1,10 @@
+  device = {
+     hostname           = "CHANGE-ME"
+     management_address = "CHANGE-ME"
+     platform           = "cat8000v"
+     site               = "cml-lab"
+     role               = "router"
+   }
+ 
+   iosxe_username = "CHANGE-ME"
+   iosxe_password = "CHANGE-ME"
