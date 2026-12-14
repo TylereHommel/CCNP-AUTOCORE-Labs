@@ -1,3 +1,0 @@
-Hostname: cat8000v
-Model: C8000V
-OS version: 17.12.02
