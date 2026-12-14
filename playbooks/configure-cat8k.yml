@@ -17,6 +17,7 @@
           description: "AUTOMATION"
           enabled: true
       state: merged
+    notify: Save running configuration
 
   - name: Configure loopback101 IPv4 address
     cisco.ios.ios_l3_interfaces:
@@ -25,6 +26,7 @@
           ipv4:
             - address: 10.101.101.1/32
       state: merged
+    notify: Save running configuration
   
   - name: Permit HTTPS from 10.101.101.0/24
     cisco.ios.ios_acls:
@@ -45,6 +47,7 @@
                     port_protocol:
                       eq: 443
       state: merged
+    notify: Save running configuration
 
   - name: Configure OSPF Process
     cisco.ios.ios_ospfv2:
@@ -57,3 +60,12 @@
               wildcard_bits: 0.0.0.255
               area: 0
       state: merged
+    notify: Save running configuration
+
+  handlers:
+    - name: Save running configuration
+      cisco.ios.ios_command:
+        commands:
+          - command: copy running-config startup-config
+            prompt: "Destination filename"
+            answer: "\r"
