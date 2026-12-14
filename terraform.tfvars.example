@@ -1,0 +1,65 @@
+device = {
+  hostname           = "cat8000v-lab"
+  management_address = "192.0.2.10"
+  platform           = "cat8000v"
+  site               = "cml-lab"
+  role               = "router"
+}
+
+iosxe_username = "CHANGE-ME"
+iosxe_password = "CHANGE-ME"
+
+domain_name = "lab.example"
+
+vlans = {
+  10 = {
+    name = "USERS"
+  }
+  20 = {
+    name = "SERVERS"
+  }
+}
+
+extended_acls = {
+  "MGMT-ONLY" = [
+    {
+      sequence          = 10
+      remark            = "Allow HTTPS management from the admin workstation"
+      ace_rule_action   = "permit"
+      ace_rule_protocol = "tcp"
+      source_host       = "192.0.2.50"
+      destination_any   = true
+      destination_port_equal = "443"
+    },
+    {
+      sequence          = 20
+      ace_rule_action   = "deny"
+      ace_rule_protocol = "ip"
+      source_any        = true
+      destination_any   = true
+      log               = true
+    }
+  ]
+}
+
+ethernet_interfaces = {
+  "1" = {
+    type               = "GigabitEthernet"
+    description        = "Lab transit interface"
+    ipv4_address       = "198.51.100.2"
+    ipv4_address_mask  = "255.255.255.252"
+    ip_access_group_in = "MGMT-ONLY"
+  }
+}
+
+ospf = {
+  process_id = 1
+  router_id  = "192.0.2.10"
+  networks = [
+    {
+      ip       = "198.51.100.0"
+      wildcard = "0.0.0.3"
+      area     = "0"
+    }
+  ]
+}
