@@ -40,7 +40,7 @@ CCNP-AUTOCORE-Labs/
 ├── 1.2-terraform-iosxe/         # Terraform IOS-XE configuration lab
 ├── 1.4-python-iosxe/            # Python + RESTCONF IOS-XE lab (currently untracked)
 ├── tooling/                      # Shared local Python/Ansible tooling environment
-└── AI_HANDOFF.md                 # This document
+└── Goals.md                 # This document
 ```
 
 The current Git branch is `1.4-python-iosxe`. Branches also exist for
