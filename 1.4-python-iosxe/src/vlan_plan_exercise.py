@@ -1,5 +1,8 @@
 """Repair a planner that builds VLAN commands for one device."""
 
+# With your virtual environment active, install the test dependencies once.
+# python3 -m pip install pytest requests
+
 # Run from the repository root.
 # python3 -B -m pytest -q -p no:cacheprovider 1.4-python-iosxe/tests/test_vlan_plan_exercise.py
 
