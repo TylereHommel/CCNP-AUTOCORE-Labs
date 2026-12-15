@@ -4,6 +4,9 @@ Fix this file until the test suite passes. The tests mock requests.get, so no
 device connection is made.
 """
 
+# Run from the repository root.
+# python3 -B -m pytest -q -p no:cacheprovider 1.4-python-iosxe/tests/test_exercise.py
+
 from __future__ import annotations
 
 import requests
